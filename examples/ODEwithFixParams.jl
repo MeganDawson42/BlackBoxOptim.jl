@@ -5,7 +5,7 @@ addprocs(8)
 
 @everywhere using DifferentialEquations 
 @everywhere using DiffEqParamEstim
-@everywhere using BlackBoxOptim
+@everywhere using BlackBoxOptimFork
 
 # Define function to fix parameters
 

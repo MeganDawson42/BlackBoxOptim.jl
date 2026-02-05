@@ -1,4 +1,4 @@
-using BlackBoxOptim: MutationClock, apply, PolynomialMutation
+using BlackBoxOptimFork: MutationClock, apply, PolynomialMutation
 
 count_mutations(origvector, mutatedvector) = sum(origvector .!= mutatedvector)
 

@@ -36,7 +36,7 @@ end
         end
 
         @testset "example #6" begin
-            res = BlackBoxOptim.compare_optimizers(rosenbrock; SearchRange = (-5.0, 5.0), NumDimensions = 3,
+            res = BlackBoxOptimFork.compare_optimizers(rosenbrock; SearchRange = (-5.0, 5.0), NumDimensions = 3,
                             MaxTime = 2.0, TraceMode = :compact)
 
             # We at least expect the DE optimizers and DX-NES to come out better than random search
@@ -57,7 +57,7 @@ end
     end
 
     @testset "Fixed-dimensional problem takes precedence over search range and related params" begin
-        prob = BlackBoxOptim.minimization_problem((x) -> sum(x), "no name", (10.0, 20.0), 3)
+        prob = BlackBoxOptimFork.minimization_problem((x) -> sum(x), "no name", (10.0, 20.0), 3)
         res = bboptimize(prob; SearchRange = (0.0, 2.0), NumDimensions = 2, TraceMode = :silent)
         xbest = best_candidate(res)
         @test length(xbest) == 3
@@ -68,26 +68,26 @@ end
 
     @testset "Fault Handling" begin
         #@testset "anydimensional problem" begin
-        #    @test_throws ArgumentError bboptimize(BlackBoxOptim.anydim_problem("dummy", (x) -> sum(x), 0.0:1.0))
+        #    @test_throws ArgumentError bboptimize(BlackBoxOptimFork.anydim_problem("dummy", (x) -> sum(x), 0.0:1.0))
         #end
 
         @testset "func & SearchRange given but no NumDimensions specified" begin
-            @test_throws KeyError BlackBoxOptim.setup_problem(sum, ParamsDict(:SearchRange => (0.0, 1.0)))
+            @test_throws KeyError BlackBoxOptimFork.setup_problem(sum, ParamsDict(:SearchRange => (0.0, 1.0)))
         end
     end
 
 #  @testset "restarting an optimizer again and again should gradually improve" begin
-#    optimizer, problem, params = BlackBoxOptim.setup_bboptimize(rosenbrock2d,
+#    optimizer, problem, params = BlackBoxOptimFork.setup_bboptimize(rosenbrock2d,
 #      {:SearchRange => (-5.0, 5.0), :NumDimensions => 2,
 #        :MaxSteps => 10, :TraceMode => :silent})
-#    best10, fitness10, termination_reason10, elapsed_time10, params, num_evals10 = #BlackBoxOptim.run_optimizer(optimizer, problem, params);
-#    best20, fitness20, termination_reason20, elapsed_time20, params, num_evals20 = #BlackBoxOptim.run_optimizer(optimizer, problem, params);
+#    best10, fitness10, termination_reason10, elapsed_time10, params, num_evals10 = #BlackBoxOptimFork.run_optimizer(optimizer, problem, params);
+#    best20, fitness20, termination_reason20, elapsed_time20, params, num_evals20 = #BlackBoxOptimFork.run_optimizer(optimizer, problem, params);
 #    params[:MaxSteps] = 980
-#    best1000, fitness1000, termination_reason1000, elapsed_time1000, params, num_evals1000 = #BlackBoxOptim.run_optimizer(optimizer, problem, params);
+#    best1000, fitness1000, termination_reason1000, elapsed_time1000, params, num_evals1000 = #BlackBoxOptimFork.run_optimizer(optimizer, problem, params);
 #    params[:MaxSteps] = 1000
 #    fitness10000 = best10000 = elapsed_time1000b = 1 # Just so saved outside of loop body...
 #    for i in 1:9
-#      best10000, fitness10000, termination_reason10000, elapsed_time1000b, params, num_evals10000 = #BlackBoxOptim.run_optimizer(optimizer, problem, params);
+#      best10000, fitness10000, termination_reason10000, elapsed_time1000b, params, num_evals10000 = #BlackBoxOptimFork.run_optimizer(optimizer, problem, params);
 #    end
 #
 #    # Fitness is not worse in sub-sequent runs

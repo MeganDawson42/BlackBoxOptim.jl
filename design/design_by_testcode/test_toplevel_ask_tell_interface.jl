@@ -1,5 +1,5 @@
-using BlackBoxOptim: fitness, index, tag, rank_by_fitness!, bbsetup
-using BlackBoxOptim: hassolution, setsolution!, solution
+using BlackBoxOptimFork: fitness, index, tag, rank_by_fitness!, bbsetup
+using BlackBoxOptimFork: hassolution, setsolution!, solution
 
 # The ask tell interface aims to allow flexibility in cases where
 # the evaluator might not be easy/possible to define up-front

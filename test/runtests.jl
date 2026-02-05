@@ -2,7 +2,7 @@ if !@isdefined(TimeTestExecution)
     const TimeTestExecution = false
 end
 
-module BlackBoxOptimTests
+module BlackBoxOptimForkTests
 
 using LinearAlgebra, Random
 using Printf: @printf, @sprintf
@@ -81,7 +81,7 @@ end
 using CPUTime
 
 starttime = CPUtime_us()
-@testset "BlackBoxOptim test suite" begin
+@testset "BlackBoxOptimFork test suite" begin
 
 for t in TestFiles
     Main.TimeTestExecution && CPUtic()
@@ -112,4 +112,4 @@ end
 elapsedclock = time() - startclocktime
 println("Tested $(length(TestFiles)) files in $(round(elapsedclock, digits=1)) seconds.")
 
-end # module BlackBoxOptimTests
+end # module BlackBoxOptimForkTests

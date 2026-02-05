@@ -136,7 +136,7 @@ function add_candidate!(a::TopListArchive{F}, fitness::F, candidate::AbstractInd
         fs = fitness_scheme(a)
         ix = searchsortedfirst(a.candidates, new_cand,
                                # FIXME use lt=fitness_scheme(a) when v0.5 #14919 would be fixed
-                               by=BlackBoxOptim.fitness, lt=(x, y) -> is_better(x, y, fs))
+                               by=BlackBoxOptimFork.fitness, lt=(x, y) -> is_better(x, y, fs))
         if ix > length(a) || a.candidates[ix] != new_cand
             insert!(a.candidates, ix, new_cand)
         end

@@ -1,9 +1,9 @@
 @testset "sNES" begin
 
 function assign_weights_wrapper(candi_ixs::Vector{Int})
-    candidates = BlackBoxOptim.Candidate{Float64}[BlackBoxOptim.Candidate{Float64}([0.0], i, NaN) for i in candi_ixs]
-    u = BlackBoxOptim.fitness_shaping_utilities_linear(length(candi_ixs))
-    BlackBoxOptim.assign_weights!(similar(u), candidates, u)
+    candidates = BlackBoxOptimFork.Candidate{Float64}[BlackBoxOptimFork.Candidate{Float64}([0.0], i, NaN) for i in candi_ixs]
+    u = BlackBoxOptimFork.fitness_shaping_utilities_linear(length(candi_ixs))
+    BlackBoxOptimFork.assign_weights!(similar(u), candidates, u)
 end
 
 @testset "assign_weights!()" begin

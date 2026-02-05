@@ -1,4 +1,4 @@
-module BlackBoxOptim
+module BlackBoxOptimFork
 
 using Distributions, StatsBase, Random, LinearAlgebra, Printf, Distributed, Compat
 using SpatialIndexing
@@ -154,7 +154,7 @@ include("compare_optimizers.jl")
 include(joinpath("problems", "single_objective.jl"))
 include(joinpath("problems", "multi_objective.jl"))
 
-# GUIs and front-ends (to really use it, one needs HTTP to enable BlackBoxOptimRealtimePlotServerExt)
+# GUIs and front-ends (to really use it, one needs HTTP to enable BlackBoxOptimForkRealtimePlotServerExt)
 include(joinpath("gui", "realtime_plot.jl"))
 
 # Some users are reporting pre-compilation problems when the code below is included
@@ -164,7 +164,7 @@ include(joinpath("gui", "realtime_plot.jl"))
 #        @require Sockets = "6462fe0b-24de-5631-8697-dd941f90decc" begin
 #            @require HTTP = "cd3eb016-35fb-5094-929b-558a96fad6f3" begin
 #                try
-#                    include("../ext/BlackBoxOptimRealtimePlotServerExt.jl")
+#                    include("../ext/BlackBoxOptimForkRealtimePlotServerExt.jl")
 #                catch err
 #                    println("Error during pre-compilation, when loading the gui extension, ", err)
 #                end
@@ -173,4 +173,4 @@ include(joinpath("gui", "realtime_plot.jl"))
 #    end
 #end
 
-end # module BlackBoxOptim
+end # module BlackBoxOptimFork

@@ -1,7 +1,7 @@
-using BlackBoxOptim, HTTP, Sockets
+using BlackBoxOptimFork, HTTP, Sockets
 
 # Create the fitness plot object and serve it
-const vlplot = BlackBoxOptim.VegaLiteMetricOverTimePlot(verbose=false)
+const vlplot = BlackBoxOptimFork.VegaLiteMetricOverTimePlot(verbose=false)
 HTTP.serve!(vlplot)
 
 # Func to optimize.
@@ -14,6 +14,6 @@ end
 res = bboptimize(rosenbrock;
         SearchRange=(-10.0,10.0), NumDimensions = 500,
         PopulationSize=100, MaxTime=2*60.0,
-        CallbackFunction = Base.Fix1(BlackBoxOptim.fitness_plot_callback, vlplot),
+        CallbackFunction = Base.Fix1(BlackBoxOptimFork.fitness_plot_callback, vlplot),
         CallbackInterval = 2.0);
 println("Best fitness = ", best_fitness(res))

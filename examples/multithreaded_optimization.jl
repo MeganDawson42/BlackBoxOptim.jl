@@ -6,7 +6,7 @@ if Threads.nthreads() < 2
     exit(-1)
 end
 
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 # Functions to optimize. Should be thread-safe.
 function rosenbrock(x)
@@ -57,7 +57,7 @@ MaxTime = 30.0
 
 println("Fitness (single-threaded): ", round(best_fitness(res_single), digits=4))
 println("Fitness (multi-threaded):  ", round(best_fitness(res_multi), digits=4))
-#@assert BlackBoxOptim.f_calls(res_single) < BlackBoxOptim.f_calls(res_multi)
+#@assert BlackBoxOptimFork.f_calls(res_single) < BlackBoxOptimFork.f_calls(res_multi)
 
 @time res_single = bboptimize(optfun; SearchRange = (-5.0, 5.0), NumDimensions = 100,
     MaxTime = MaxTime, TraceMode = :silent,
@@ -70,7 +70,7 @@ println("Fitness (multi-threaded):  ", round(best_fitness(res_multi), digits=4))
     FitnessScheme=ParetoFitnessScheme{2}(is_minimizing=true));
 
 # The whole idea with multi-threading is that we can evaluate more function calls in same time so:
-@assert BlackBoxOptim.f_calls(res_single) < BlackBoxOptim.f_calls(res_multi)
+@assert BlackBoxOptimFork.f_calls(res_single) < BlackBoxOptimFork.f_calls(res_multi)
 
 # Now do repeated runs and compare if there is a real difference in fitness
 using HypothesisTests

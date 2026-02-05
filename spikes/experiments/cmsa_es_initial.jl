@@ -1,12 +1,12 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 require("../covar_matrix_self_adaptation_es.jl")
 require("../experiment_framework.jl")
 
-ps = BlackBoxOptim.as_fixed_dim_problem_set(BlackBoxOptim.example_problems, 2^5)
+ps = BlackBoxOptimFork.as_fixed_dim_problem_set(BlackBoxOptimFork.example_problems, 2^5)
 
 sf(p) = begin
-  p = BlackBoxOptim.shifted(p)
+  p = BlackBoxOptimFork.shifted(p)
   n = numdims(p)
   lambda = 4 + 3 * int(ceil(log10(n)))
   mu = 2 # int(ceil(lambda/2))

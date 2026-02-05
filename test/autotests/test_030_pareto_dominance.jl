@@ -1,4 +1,4 @@
-using BlackBoxOptim: pareto_dominates, pareto_dominates_hat
+using BlackBoxOptimFork: pareto_dominates, pareto_dominates_hat
 
 describe("Pareto dominance") do
   test("simple 1-objective cases where there is dominance") do

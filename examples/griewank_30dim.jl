@@ -1,8 +1,8 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 
-p = BlackBoxOptim.example_problems["Griewank"]
+p = BlackBoxOptimFork.example_problems["Griewank"]
 
-BlackBoxOptim.repeated_bboptimize(2, p, 30, [
+BlackBoxOptimFork.repeated_bboptimize(2, p, 30, [
   :generating_set_search, 
   #:random_search,
   #:separable_nes,

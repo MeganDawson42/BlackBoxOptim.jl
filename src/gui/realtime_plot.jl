@@ -5,7 +5,7 @@ replace_template_param(template::AbstractString, param_to_value::Pair{Symbol, <:
 Specification of a plot for the real-time tracking of the fitness progress.
 
 To use the [*VegaLite*](https://vega.github.io/vega-lite/) front-end via
-*BlackBoxOptimRealtimePlotServerExt* extension, *HTTP.jl* and *Sockets.jl* are required.
+*BlackBoxOptimForkRealtimePlotServerExt* extension, *HTTP.jl* and *Sockets.jl* are required.
 """
 mutable struct RealtimePlot{E}
     spec::String

@@ -1,5 +1,5 @@
-using BlackBoxOptim
-using BlackBoxOptim: num_func_evals # We will update progress based on num func evals so far
+using BlackBoxOptimFork
+using BlackBoxOptimFork: num_func_evals # We will update progress based on num func evals so far
 using ProgressMeter
 
 # Case 1: Optimization for a given number of function evaluations

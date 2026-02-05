@@ -1,4 +1,4 @@
-using BlackBoxOptim: epsilon_dominates_clear, epsilon_dominates_fast
+using BlackBoxOptimFork: epsilon_dominates_clear, epsilon_dominates_fast
 
 function test_epsilon_dominance_func(epsilon_dominates_func)
   describe("with scalar epsilon") do

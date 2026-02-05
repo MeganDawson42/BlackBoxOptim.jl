@@ -1,7 +1,7 @@
-module BlackBoxOptimRealtimePlotServerExt
+module BlackBoxOptimForkRealtimePlotServerExt
 
 using HTTP, Sockets, JSON
-using BlackBoxOptim: RealtimePlot, replace_template_param, hasnewdata, printmsg
+using BlackBoxOptimFork: RealtimePlot, replace_template_param, hasnewdata, printmsg
 
 const VegaLiteWebsocketFrontEndTemplate = """
 <!DOCTYPE html>

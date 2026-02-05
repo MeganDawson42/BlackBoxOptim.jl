@@ -1,6 +1,6 @@
-using BlackBoxOptim: makefitness, NewFitness, SingleObjectiveFitness, SingleNumberFitness
-using BlackBoxOptim: MultiObjectiveFitness, VectorFitness
-using BlackBoxOptim: fitnessvalues, characteristics, simulations, focusversion, goalversion, evaluator
+using BlackBoxOptimFork: makefitness, NewFitness, SingleObjectiveFitness, SingleNumberFitness
+using BlackBoxOptimFork: MultiObjectiveFitness, VectorFitness
+using BlackBoxOptimFork: fitnessvalues, characteristics, simulations, focusversion, goalversion, evaluator
 
 describe("Fitness types") do
   @repeat test("SingleObjectiveFitness") do

@@ -121,7 +121,7 @@ function check_valid!(params::Parameters)
 
     method = params[:Method]
     # Check that a valid method has been specified and then set up the optimizer
-    if !isa(method, Symbol) || method ∉ BlackBoxOptim.MethodNames
+    if !isa(method, Symbol) || method ∉ BlackBoxOptimFork.MethodNames
         throw(ArgumentError("The method specified, $(method), is NOT among the valid methods:   $(MethodNames)"))
     end
 end

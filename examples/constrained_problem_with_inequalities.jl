@@ -1,6 +1,6 @@
 # We optimize problem in example 2 of 
 # https://towardsdatascience.com/how-to-solve-a-constraint-optimization-problem-in-r-fdf5abee197b
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 # Original fitness function:
 origfitness(x::Vector{Float64}) = sqrt(x[2])

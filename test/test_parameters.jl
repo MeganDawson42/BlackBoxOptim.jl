@@ -88,7 +88,7 @@
 
         @testset "Check chaining from real use case" begin
             # This sequence is used in compare_optimizers.jl:repeated_bboptimize
-            parameters = BlackBoxOptim.EMPTY_PARAMS
+            parameters = BlackBoxOptimFork.EMPTY_PARAMS
             ftol = 1e-5
             params = chain(parameters, ParamsDict(:FitnessTolerance => ftol))
             @test params[:FitnessTolerance] == ftol
@@ -116,7 +116,7 @@
         dc = DictChain(d1, d2, d3)
         iob = IOBuffer()
         show(iob, dc)
-        @test replace(String(take!(iob)), ' '=>"") == "BlackBoxOptim.DictChain{Symbol,$Int}[Dict(:a=>1),Dict(:a=>2,:b=>4),Dict(:a=>3,:b=>5)]"
+        @test replace(String(take!(iob)), ' '=>"") == "BlackBoxOptimFork.DictChain{Symbol,$Int}[Dict(:a=>1),Dict(:a=>2,:b=>4),Dict(:a=>3,:b=>5)]"
     end
 
     @testset "flatten" begin

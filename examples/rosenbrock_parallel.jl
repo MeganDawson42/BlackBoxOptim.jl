@@ -4,15 +4,15 @@ using Distributed
 # what you actually gain from this though)
 addprocs(2)
 
-# Ensure BlackBoxOptim loaded on all workers
-@everywhere using BlackBoxOptim
+# Ensure BlackBoxOptimFork loaded on all workers
+@everywhere using BlackBoxOptimFork
 
 # define the function to optimize on all workers. Parallel eval only gives a gain
 # if function to optimize is slow. For this example we introduce a fake sleep
 # to make it slow since the function is actually very quick to eval...
 @everywhere function slow_rosenbrock(x)
   sleep(0.001) # Fake a slower func to be optimized...
-  return BlackBoxOptim.rosenbrock(x)
+  return BlackBoxOptimFork.rosenbrock(x)
 end
 
 # First run without any parallel procs used in eval
@@ -21,7 +21,7 @@ opt1 = bbsetup(slow_rosenbrock; Method=:xnes, SearchRange = (-5.0, 5.0),
 el1 = @elapsed res1 = bboptimize(opt1)
 t1 = round(el1, digits=3)
 
-# When Workers= option is given, BlackBoxOptim enables parallel
+# When Workers= option is given, BlackBoxOptimFork enables parallel
 # evaluation of fitness using the specified worker processes
 opt2 = bbsetup(slow_rosenbrock; Method=:xnes, SearchRange = (-5.0, 5.0),
                NumDimensions = 50, MaxFuncEvals = 5000, Workers = workers())

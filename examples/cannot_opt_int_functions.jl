@@ -1,4 +1,4 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 # The functions being optimized need to return a float so trying
 # to optimize this function throws an error:

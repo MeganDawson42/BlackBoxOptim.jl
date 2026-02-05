@@ -42,12 +42,12 @@ function modLangerman(x)
     return -y
 end
 
-using BlackBoxOptim
+using BlackBoxOptimFork
 
-mod_lang_problem = BlackBoxOptim.MinimizationProblemFamily(modLangerman, "ModifiedLangerman", 
+mod_lang_problem = BlackBoxOptimFork.MinimizationProblemFamily(modLangerman, "ModifiedLangerman", 
   (0.0, 10.0), -0.9650)
 
-BlackBoxOptim.repeated_bboptimize(5, mod_lang_problem, 10, [
+BlackBoxOptimFork.repeated_bboptimize(5, mod_lang_problem, 10, [
   :generating_set_search, # GSS not very good on this one
   :adaptive_de_rand_1_bin_radiuslimited # While DE is at least better
   ],

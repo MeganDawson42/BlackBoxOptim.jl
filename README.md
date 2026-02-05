@@ -1,32 +1,32 @@
-BlackBoxOptim.jl
+BlackBoxOptimFork.jl
 ================
 
-[![CI](https://github.com/robertfeldt/BlackBoxOptim.jl/actions/workflows/CI.yml/badge.svg?branch=master)](https://github.com/robertfeldt/BlackBoxOptim.jl/actions/workflows/CI.yml?query=branch%3Amaster)
-[![codecov](https://codecov.io/gh/robertfeldt/BlackBoxOptim.jl/branch/master/graph/badge.svg)](https://codecov.io/gh/robertfeldt/BlackBoxOptim.jl)
+[![CI](https://github.com/robertfeldt/BlackBoxOptimFork.jl/actions/workflows/CI.yml/badge.svg?branch=master)](https://github.com/robertfeldt/BlackBoxOptimFork.jl/actions/workflows/CI.yml?query=branch%3Amaster)
+[![codecov](https://codecov.io/gh/robertfeldt/BlackBoxOptimFork.jl/branch/master/graph/badge.svg)](https://codecov.io/gh/robertfeldt/BlackBoxOptimFork.jl)
 
 
-`BlackBoxOptim` is a global optimization package for Julia (http://julialang.org/). It supports both multi- and single-objective optimization problems and is focused on (meta-)heuristic/stochastic algorithms (DE, NES etc) that do NOT require the function being optimized to be differentiable. This is in contrast to more traditional, deterministic algorithms that are often based on gradients/differentiability. It also supports parallel evaluation to speed up optimization for functions that are slow to evaluate.
+`BlackBoxOptimFork` is a global optimization package for Julia (http://julialang.org/). It supports both multi- and single-objective optimization problems and is focused on (meta-)heuristic/stochastic algorithms (DE, NES etc) that do NOT require the function being optimized to be differentiable. This is in contrast to more traditional, deterministic algorithms that are often based on gradients/differentiability. It also supports parallel evaluation to speed up optimization for functions that are slow to evaluate.
 
 We note that there are a few alternative Julia packages with similar goals that can be explored (if you know of other libraries to list here, please post an issue or submit a PR):
 - [PRIMA](https://github.com/libprima/prima.jl) is a Julia interface to a modern re-implementation of Powell's optimization algorithms (BOBYQA, COBYLA etc)
 
 # Installation
 ```julia
-using Pkg; Pkg.add("BlackBoxOptim")
+using Pkg; Pkg.add("BlackBoxOptimFork")
 ```
 or latest master directly from github:
 ```julia
-using Pkg; Pkg.clone("https://github.com/robertfeldt/BlackBoxOptim.jl")
+using Pkg; Pkg.clone("https://github.com/robertfeldt/BlackBoxOptimFork.jl")
 ```
 from a Julia repl.
 
 # Usage
 
-To show how the `BlackBoxOptim` package can be used, let's implement the Rosenbrock function, a classic problem in numerical optimization. We'll assume that you have already installed `BlackBoxOptim` as described above.
+To show how the `BlackBoxOptimFork` package can be used, let's implement the Rosenbrock function, a classic problem in numerical optimization. We'll assume that you have already installed `BlackBoxOptimFork` as described above.
 
-First, we'll load `BlackBoxOptim` and define the Rosenbrock function (in 2 dimensions):
+First, we'll load `BlackBoxOptimFork` and define the Rosenbrock function (in 2 dimensions):
 ```julia
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 function rosenbrock2d(x)
   return (1.0 - x[1])^2 + 100.0 * (x[2] - x[1]^2)^2
@@ -41,7 +41,7 @@ We get back an optimization result object that we can query to, for example, get
 best_fitness(res) < 0.001        # Fitness is typically very close to zero here...
 length(best_candidate(res)) == 2 # We get back a Float64 vector of dimension 2
 ```
-`BlackBoxOptim` will default to using an adaptive differential evolution optimizer in this case and use it to try to locate a solution where both elements can be Floats in the range -5.0:5.0. If you wanted a different range of allowed values for the second dimension of the solution you can specify that with a range of allowed values. In this case you do not need to specify the number of dimensions since that is implicit from the number of ranges supplied:
+`BlackBoxOptimFork` will default to using an adaptive differential evolution optimizer in this case and use it to try to locate a solution where both elements can be Floats in the range -5.0:5.0. If you wanted a different range of allowed values for the second dimension of the solution you can specify that with a range of allowed values. In this case you do not need to specify the number of dimensions since that is implicit from the number of ranges supplied:
 ```julia
 bboptimize(rosenbrock2d; SearchRange = [(-5.0, 5.0), (-2.0, 2.0)])
 ```
@@ -49,7 +49,7 @@ If you want to use a different optimizer that can be specified with the `Method`
 ```julia
 bboptimize(rosenbrock2d; SearchRange = (-5.0, 5.0), NumDimensions = 2, Method = :de_rand_1_bin)
 ```
-You can (this currently requires the master branch so `] add BlackBoxOptim#master`) give a starting (initial candidate) point for the search when calling `bboptimize` but beware
+You can (this currently requires the master branch so `] add BlackBoxOptimFork#master`) give a starting (initial candidate) point for the search when calling `bboptimize` but beware
 that very little checking is done on it so be sure to provide a candidate of the right length and
 inside the search space:
 ```julia
@@ -70,7 +70,7 @@ end
 
 res = compare_optimizers(rosenbrock; SearchRange = (-5.0, 5.0), NumDimensions = 30, MaxTime = 3.0);
 ```
-You can find more examples of using `BlackBoxOptim` in [the examples directory](examples).
+You can find more examples of using `BlackBoxOptimFork` in [the examples directory](examples).
 
 ## Providing initial solution(s)
 
@@ -133,7 +133,7 @@ bsw = params(pf[idx])
 
 # Configurable Options
 
-The section above described the basic API for the `BlackBoxOptim` package. There is a large number of different optimization algorithms that you can select with the `Method` keyword (`adaptive_de_rand_1_bin`, `adaptive_de_rand_1_bin_radiuslimited`, `separable_nes`, `xnes`, `de_rand_1_bin`, `de_rand_2_bin`, `de_rand_1_bin_radiuslimited`, `de_rand_2_bin_radiuslimited`, `random_search`, `generating_set_search`, `probabilistic_descent`, `borg_moea`).
+The section above described the basic API for the `BlackBoxOptimFork` package. There is a large number of different optimization algorithms that you can select with the `Method` keyword (`adaptive_de_rand_1_bin`, `adaptive_de_rand_1_bin_radiuslimited`, `separable_nes`, `xnes`, `de_rand_1_bin`, `de_rand_2_bin`, `de_rand_1_bin_radiuslimited`, `de_rand_2_bin_radiuslimited`, `random_search`, `generating_set_search`, `probabilistic_descent`, `borg_moea`).
 
 In addition to the `Method` parameter, there are many other parameters you can change. Some key ones are:
 

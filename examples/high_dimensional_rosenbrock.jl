@@ -11,11 +11,11 @@
 # Here we try our DE implementations on this problem to see what kind of
 # performance we get.
 
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 function fitness_for_opt(problemname, numDimensions, populationSize, numSteps, method)
 
-  p = BlackBoxOptim.example_problems[problemname]
+  p = BlackBoxOptimFork.example_problems[problemname]
   problem = instantiate(p, numDimensions)
 
   println("\n$(problem.name), n = $(numdims(problem)), optimizer = $(string(method))")

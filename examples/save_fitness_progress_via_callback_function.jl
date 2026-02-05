@@ -1,7 +1,7 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 # We also need the (not yet export) num_func_evals
-using BlackBoxOptim: num_func_evals
+using BlackBoxOptimFork: num_func_evals
 
 function rosenbrock2d(x)
     return (1.0 - x[1])^2 + 100.0 * (x[2] - x[1]^2)^2

@@ -1,15 +1,15 @@
-require("../../src/BlackBoxOptim.jl")
+require("../../src/BlackBoxOptimFork.jl")
 require("cec_cmsa_es.jl")
 require("../experiment_framework.jl")
 require("../../src/experiments/parameter_experiment.jl")
 
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 for dim in [32]
 
   n = dim
-  p = BlackBoxOptim.as_fixed_dim_problem(BlackBoxOptim.example_problems["Rosenbrock"], n)
-  p = BlackBoxOptim.shifted(p)
+  p = BlackBoxOptimFork.as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Rosenbrock"], n)
+  p = BlackBoxOptimFork.shifted(p)
   diameter = minimum(diameters(search_space(p)))
 
   pe = ParameterExperiment(

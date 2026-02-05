@@ -1,6 +1,6 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 
-problem = BlackBoxOptim.example_problems["Ackley"]
+problem = BlackBoxOptimFork.example_problems["Ackley"]
 numrepeats = 5
 dim = 100
 methods = [
@@ -12,4 +12,4 @@ methods = [
 max_time = 10.0
 ftol = 1e-5
 
-BlackBoxOptim.repeated_bboptimize(numrepeats, problem, dim, methods, max_time, ftol)
+BlackBoxOptimFork.repeated_bboptimize(numrepeats, problem, dim, methods, max_time, ftol)

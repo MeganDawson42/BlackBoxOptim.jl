@@ -1,4 +1,4 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 # Another problem from Hans W. Borchers, constrained 15-points:
 function points15(x)
@@ -17,7 +17,7 @@ Dims = 15 * 3
 
 # The best known minimum is around -0.62 but we do not clearly know if there are better
 # ones so we aim somewhat lower...
-prob = BlackBoxOptim.minimization_problem(points15, "Constrained points 15",
+prob = BlackBoxOptimFork.minimization_problem(points15, "Constrained points 15",
         (0.0, 1.0), 45, -0.64)
 
 # This is a hard problem so run for some time...
@@ -53,7 +53,7 @@ result = bboptimize(points15; SearchRange = (0.0, 1.0), NumDimensions = Dims,
 best_de = best_candidate(result)
 
 # Run several methods several times:
-BlackBoxOptim.repeated_bboptimize(2, prob, Dims, [
+BlackBoxOptimFork.repeated_bboptimize(2, prob, Dims, [
   :generating_set_search,
   :adaptive_de_rand_1_bin_radiuslimited,
   :random_search,

@@ -1,6 +1,6 @@
 # This is in response to the question in
-#  https://github.com/robertfeldt/BlackBoxOptim.jl/issues/205
-using BlackBoxOptim
+#  https://github.com/robertfeldt/BlackBoxOptimFork.jl/issues/205
+using BlackBoxOptimFork
 
 # Original fitness function (was unknown so let's just use a "random" one):
 origfitness(x::Vector{Float64}) = 1.7*sqrt(x[1]) - 0.45*sqrt(x[2]*x[3]^2) - x[3]*x[1]

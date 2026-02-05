@@ -1,4 +1,4 @@
-BlackBoxOptim.jl is licensed under the MIT License:
+BlackBoxOptimFork.jl is licensed under the MIT License:
 
 > Copyright (c) 2013-2021: Robert Feldt (robert.feldt@gmail.com)
 >

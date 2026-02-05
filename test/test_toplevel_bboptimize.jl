@@ -24,10 +24,10 @@
             opt = bbsetup(rosenbrock; SearchRange = (-5.0, 5.0), NumDimensions = 2,
                 MaxSteps = 2000, TraceMode = :silent)
             @test numruns(opt) == 0
-            @test isa(problem(opt), BlackBoxOptim.FunctionBasedProblem)
+            @test isa(problem(opt), BlackBoxOptimFork.FunctionBasedProblem)
             res = bboptimize(opt)
             @test numruns(opt) == 1
-            @test isa(lastrun(opt), BlackBoxOptim.OptRunController)
+            @test isa(lastrun(opt), BlackBoxOptimFork.OptRunController)
 
             @test best_fitness(res) < 0.1
             xbest = best_candidate(res)
@@ -50,7 +50,7 @@
             xbest = best_candidate(res)
             @test typeof(xbest) == Vector{Float64}
             xpop = population(res)
-            @test isa(xpop, BlackBoxOptim.Population)
+            @test isa(xpop, BlackBoxOptimFork.Population)
             @test popsize(xpop) > 0
             @test numdims(xpop) == 2
 
@@ -75,7 +75,7 @@
                                         SearchRange = (-5.0, 5.0), NumDimensions = 2,
                                         MaxSteps = 2000, TraceMode = :silent, Workers=workers())
             res = bboptimize(opt)
-            @test isa(BlackBoxOptim.evaluator(lastrun(opt)), BlackBoxOptim.ParallelEvaluator)
+            @test isa(BlackBoxOptimFork.evaluator(lastrun(opt)), BlackBoxOptimFork.ParallelEvaluator)
         end
 
         # This freezes testing on Julia 1.6 on MacOS (not tested on Win or Linux yet).
@@ -86,7 +86,7 @@
         #                                    SearchRange = (-5.0, 5.0), NumDimensions = 2,
         #                                    MaxSteps = 2000, TraceMode = :silent, NThreads=Threads.nthreads()-1)
         #        res = bboptimize(opt) 
-        #        @test isa(BlackBoxOptim.evaluator(lastrun(opt)), BlackBoxOptim.MultithreadEvaluator)
+        #        @test isa(BlackBoxOptimFork.evaluator(lastrun(opt)), BlackBoxOptimFork.MultithreadEvaluator)
         #    else
         #        @warn "Top-level MultithreadEvaluator tests require >1 threads, $(Threads.nthreads()) found, use JULIA_NUM_THREADS"
         #        @test_skip Threads.nthreads() > 1
@@ -144,7 +144,7 @@
             optctrl = bbsetup(rosenbrock_throwing; SearchRange = (-5.0, 5.0), NumDimensions = 100,
                               MaxSteps=100, TraceMode=:silent, RecoverResults=true)
             res = bboptimize(optctrl)
-            @test BlackBoxOptim.isinterrupted(res)
+            @test BlackBoxOptimFork.isinterrupted(res)
         end
 
         @testset ":RecoverResults off" begin
@@ -239,13 +239,13 @@
     @testset "explicit termination via shutdown method" begin
         cb = function (oc)
             if best_fitness(oc) < 50.0
-                BlackBoxOptim.shutdown_optimizer!(oc)
+                BlackBoxOptimFork.shutdown_optimizer!(oc)
             end
         end
         res = bboptimize(rosenbrock; SearchRange = (-5.0, 5.0), NumDimensions = 2,
                 PopulationSize = 10, TraceMode = :silent, MaxFuncEvals = 1000,
                 CallbackFunction = cb, CallbackInterval = 0.0)
-        reason = BlackBoxOptim.stop_reason(res)
+        reason = BlackBoxOptimFork.stop_reason(res)
         @test occursin("stopped", reason) && occursin("shutdown method", reason)
     end
 end

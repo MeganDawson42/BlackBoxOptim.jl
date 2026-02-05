@@ -8,8 +8,8 @@ DE = de_rand_1_bin(fake_problem, ParamsDict(
 
 @testset "ask()/tell!()" begin
     for i in 1:NumTestRepetitions
-        res = BlackBoxOptim.ask(DE)
-        @test BlackBoxOptim.candi_pool_size(BlackBoxOptim.population(DE)) == 0 # no candidates in the pool as we just exhausted it
+        res = BlackBoxOptimFork.ask(DE)
+        @test BlackBoxOptimFork.candi_pool_size(BlackBoxOptimFork.population(DE)) == 0 # no candidates in the pool as we just exhausted it
         @test length(res) == 2
 
         trial, target = res
@@ -24,8 +24,8 @@ DE = de_rand_1_bin(fake_problem, ParamsDict(
 
         @test trial.index == target.index
 
-        BlackBoxOptim.tell!(DE, res)
-        @test BlackBoxOptim.candi_pool_size(BlackBoxOptim.population(DE)) == 2 # test that all candidates returned to the pool
+        BlackBoxOptimFork.tell!(DE, res)
+        @test BlackBoxOptimFork.candi_pool_size(BlackBoxOptimFork.population(DE)) == 2 # test that all candidates returned to the pool
     end
 end
 

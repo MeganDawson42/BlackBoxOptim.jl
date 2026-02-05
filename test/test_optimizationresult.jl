@@ -1,7 +1,7 @@
-using BlackBoxOptim: general_stop_reason
+using BlackBoxOptimFork: general_stop_reason
 
 @testset "general_stop_reason" begin
-    problem = BlackBoxOptim.example_problems["Sphere"]
+    problem = BlackBoxOptimFork.example_problems["Sphere"]
 
     @testset "Within fitness tolerance" begin
         # Set a low MinDeltaFitnessTolerance so it does not interfere.

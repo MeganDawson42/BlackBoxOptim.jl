@@ -440,9 +440,9 @@ end
 
 function init_rng!(parameters::Parameters)
     if haskey(parameters, :RandomizeRngSeed)
-        warn("Parameter RandomizeRngSeed is obsolete and no longer have an effect; you need to set the seed yourself before calling into BlackBoxOptim.")
+        warn("Parameter RandomizeRngSeed is obsolete and no longer have an effect; you need to set the seed yourself before calling into BlackBoxOptimFork.")
     elseif haskey(parameters, :RngSeed)
-        warn("Parameter RngSeed is obsolete and no longer have an effect; you need to set the seed yourself before calling into BlackBoxOptim.")
+        warn("Parameter RngSeed is obsolete and no longer have an effect; you need to set the seed yourself before calling into BlackBoxOptimFork.")
     end
 end
 

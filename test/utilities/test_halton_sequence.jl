@@ -1,5 +1,5 @@
-haltonnumber = BlackBoxOptim.Utils.haltonnumber
-haltonsequence = BlackBoxOptim.Utils.haltonsequence
+haltonnumber = BlackBoxOptimFork.Utils.haltonnumber
+haltonsequence = BlackBoxOptimFork.Utils.haltonsequence
 
 # The Halton sequence with base 2 according to http://en.wikipedia.org/wiki/Halton_sequence
 HaltonSequence2 = [

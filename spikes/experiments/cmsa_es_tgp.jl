@@ -1,12 +1,12 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 require("../covar_matrix_self_adaptation_es.jl")
 require("../experiment_framework.jl")
 require("../../src/experiments/parameter_experiment.jl")
 
 n = 8
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Rosenbrock"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Rosenbrock"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 pe = cmsa_es_exp2 = ParameterExperiment(
@@ -69,8 +69,8 @@ pe3 = cmsa_es_exp3 = ParameterExperiment(
 # Lets now try these settings on the Rosenbrock with 16 dims.
 
 n = 16
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Rosenbrock"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Rosenbrock"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 pe4 = cmsa_es_exp4 = ParameterExperiment(
@@ -108,8 +108,8 @@ run_based_on_design_matrix_in_file_while_saving_results_to_csvfile(pe4, outfile,
 # Lets now try these settings on the Rosenbrock with 32 dims.
 
 n = 32
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Rosenbrock"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Rosenbrock"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 pe5 = ParameterExperiment(
@@ -160,8 +160,8 @@ run_based_on_design_matrix_in_file_while_saving_results_to_csvfile(pe5, outfile,
 # So I guess I might need to have to rerun all experiments... ;)
 
 n = 64
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Rosenbrock"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Rosenbrock"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 pe6 = ParameterExperiment(
@@ -209,8 +209,8 @@ end
 # Lets do a final Rosenbrock 128-D before going on to other problems.
 
 n = 128
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Rosenbrock"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Rosenbrock"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 pe7 = ParameterExperiment(
@@ -337,8 +337,8 @@ end
 
 # Ok, we have solved Rosenbrock from 8-d to 128-d. Lets address something harder. Griewank?
 n = 2
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Griewank"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Griewank"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 pe11 = ParameterExperiment(
@@ -373,8 +373,8 @@ end
 # for max rounds without improvement sometimes terminates runs too early if max_failures_before_decreasing
 # is also low.
 n = 4
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Griewank"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Griewank"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 pe12 = ParameterExperiment(
@@ -420,8 +420,8 @@ end
 
 # Lets try a larger Griewank just to be sure it is generally bad for this.
 n = 16
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Griewank"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Griewank"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 pe13 = ParameterExperiment(
@@ -468,8 +468,8 @@ end
 # Let's try 8D
 
 n = 8
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Griewank"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Griewank"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 pe = pe14 = ParameterExperiment(
@@ -508,8 +508,8 @@ end
 
 # It worked fine. Strange. lets try 4-d again.
 n = 4
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Griewank"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Griewank"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 outfile = "cmsa_es_exp15.csv"
@@ -527,8 +527,8 @@ end
 
 # Now it works at least some of the time. So key was to do more than 1 run per setting... Lets try 2-D
 n = 2
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Griewank"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Griewank"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 outfile = "cmsa_es_exp16.csv"
@@ -548,8 +548,8 @@ end
 # does it all. Just the simplest test to make sure everything works.
 
 n = 2
-p = as_fixed_dim_problem(BlackBoxOptim.example_problems["Sphere"], n)
-p = BlackBoxOptim.shifted(p)
+p = as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Sphere"], n)
+p = BlackBoxOptimFork.shifted(p)
 diameter = minimum(diameters(search_space(p)))
 
 pe = pe15 = ParameterExperiment(

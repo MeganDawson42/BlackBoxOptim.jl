@@ -1,8 +1,8 @@
 using AutoTest
 
-Package = "BlackBoxOptim"
+Package = "BlackBoxOptimFork"
 
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 function run(packagename, srcdir = "src", testdir = "test";
     testfileregexp = r"^test_.*\.jl$",

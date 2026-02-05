@@ -87,8 +87,8 @@ end
 # used these param bounds:
 Xiang2015Bounds = [(9., 11.), (20., 30.), (2., 3.)]
 
-# Now we can optimize using BlackBoxOptim
-using BlackBoxOptim
+# Now we can optimize using BlackBoxOptimFork
+using BlackBoxOptimFork
 
 # store temporary states for fitness calculation
 const tmpstates_pool = Dict{NTuple{2, Int}, Vector{Matrix{Float64}}}()

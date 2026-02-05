@@ -133,7 +133,7 @@ function run_based_on_design_matrix_in_file_while_saving_results_to_csvfile(
             print(fh, ",$(pv)")
         end
         mf = median(fbs)
-        fmagnitude = BlackBoxOptim.magnitude_class(mf)[2]
+        fmagnitude = BlackBoxOptimFork.magnitude_class(mf)[2]
         println(fh, ",", median(fbs), ",", fmagnitude, ",", median(nfs), ",", median(ets), ",", num_within_ftol/num_repeats)
         close(fh)
     end

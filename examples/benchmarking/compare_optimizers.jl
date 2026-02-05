@@ -1,7 +1,7 @@
-# Run with: julia --color=yes -L ../../src/BlackBoxOptim.jl compare_optimizers.jl ...
+# Run with: julia --color=yes -L ../../src/BlackBoxOptimFork.jl compare_optimizers.jl ...
 
 using DataFrames
-using BlackBoxOptim
+using BlackBoxOptimFork
 using ArgParse
 using CPUTime
 using Compat
@@ -205,7 +205,7 @@ OptimizerSets = Dict{String,Any}(
     "nes" => [:xnes, :separable_nes, :dxnes],
     "test" => [:de_rand_1_bin],
 )
-OptimizerSets["all"] = unique(collect(keys(BlackBoxOptim.SingleObjectiveMethods)))
+OptimizerSets["all"] = unique(collect(keys(BlackBoxOptimFork.SingleObjectiveMethods)))
 OptimizerSets["stable"] = vcat(OptimizerSets["de"], OptimizerSets["stable_non_de"])
 
 # Keep track of how many times we have executed each problem for this run of the script,
@@ -249,7 +249,7 @@ function multitest_opt(problemDescriptions, method; NumRepetitions = 3)
         for rep in 1:NumRepetitions
             probname, numdims, popsize, numfevals = pd
 
-            prob = BlackBoxOptim.example_problems[probname]
+            prob = BlackBoxOptimFork.example_problems[probname]
 
             # Ensure everything is compiled before we start measuring the 1st time.
             if runs_per_problem(probname, numdims) == 0
@@ -392,7 +392,7 @@ function compare_optimizers_to_benchmarks(benchmarkfile, pset, optimizers, nreps
                 benchtimes = convert(Vector{Float64}, df.ElapsedTime)
                 newfs = Float64[]
                 newtimes = Float64[]
-                prob = BlackBoxOptim.example_problems[probname]
+                prob = BlackBoxOptimFork.example_problems[probname]
                 for r in 1:nreps
                     runnum += 1
                     log("\n$(probname), n = $(numdims), optimizer = $(string(optmethod)), run $(r) of $(nreps) ($(round(100.0 * runnum / totalruns, digits=2))% of total runs)\n")

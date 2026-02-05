@@ -1,4 +1,4 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 using DataFrames, CSV
 
 # Proposal for more general tracing that can be used both to customize the

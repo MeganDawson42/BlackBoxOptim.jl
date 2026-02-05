@@ -1,4 +1,4 @@
-using BlackBoxOptim: epsilon_box_dominates, epsilon_box_progress
+using BlackBoxOptimFork: epsilon_box_dominates, epsilon_box_progress
 
 describe("epsilon_box dominance and progress") do
   describe("with scalar epsilon") do

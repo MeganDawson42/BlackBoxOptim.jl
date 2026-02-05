@@ -1,4 +1,4 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 using Serialization
 
 # Lets start an optimization of 2D rosenbrock

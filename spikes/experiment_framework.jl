@@ -54,7 +54,7 @@ function repeated_runs(searchf, problem_set, num_runs = 10; experiment = "exp")
     problem_indices = shuffle(collect(1:num_problems))
     for pi in problem_indices
       num, prob = problems[pi]
-      dims = BlackBoxOptim.numdims(prob)
+      dims = BlackBoxOptimFork.numdims(prob)
       println("Run $(i) of problem $(name(prob))")
       start_time = time()
       tic()
@@ -101,7 +101,7 @@ function repeated_runs(searchf, problem_set, num_runs = 10; experiment = "exp")
     println("Fitness: ", sumstats(fbests[:,i], (x) -> @sprintf("%.2e", x)))
     println("Time: ", sumstats(times[:,i], format_time))
     println("Num. evals: ", sumstats(fevals[:,i]))
-    println("Evals / dim: ", sumstats(fevals[:,i] / BlackBoxOptim.numdims(p), round))
+    println("Evals / dim: ", sumstats(fevals[:,i] / BlackBoxOptimFork.numdims(p), round))
     print("Reasons: "); show(reason_counts[i])
     println("")
   end

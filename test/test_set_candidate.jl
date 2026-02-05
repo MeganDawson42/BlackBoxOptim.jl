@@ -1,4 +1,4 @@
-using BlackBoxOptim: set_candidate!, candidate, set_candidates!
+using BlackBoxOptimFork: set_candidate!, candidate, set_candidates!
 
 # a 2d optimization problem with an optimum at (3.14, 7.2)
 fixed_optimum_prob(x) = (x[1] - 3.14)^2 + (x[2] - 7.2)^4

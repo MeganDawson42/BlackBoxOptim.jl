@@ -68,9 +68,9 @@ end
 
 @testset "Only x shifted 1-dim" begin
     p = minimization_problem(fsabs, "sumabs", (-1.0, 1.0), 1, 0.0)
-    sp = BlackBoxOptim.ShiftedAndBiasedProblem(p, xshift=[0.5])
+    sp = BlackBoxOptimFork.ShiftedAndBiasedProblem(p, xshift=[0.5])
 
-    @test BlackBoxOptim.orig_problem(sp) === p
+    @test BlackBoxOptimFork.orig_problem(sp) === p
     @test numobjectives(sp) == 1
     @test numdims(sp) == 1
     @test search_space(sp) == RectSearchSpace(1, (-1.0, 1.0))
@@ -86,9 +86,9 @@ end
 @testset "Shifted and biased 2-dim" begin
     ss = RectSearchSpace(2, (-0.5, 1.0))
     p = minimization_problem(fsabs, "sumabs", (-0.5, 1.0), 2, 0.0)
-    sp = BlackBoxOptim.ShiftedAndBiasedProblem(p; fitshift = 1.3)
+    sp = BlackBoxOptimFork.ShiftedAndBiasedProblem(p; fitshift = 1.3)
 
-    @test BlackBoxOptim.orig_problem(sp) === p
+    @test BlackBoxOptimFork.orig_problem(sp) === p
     @test numobjectives(sp) == 1
     @test numdims(sp) == 2
     @test sp.xshift == [0.0, 0.0]

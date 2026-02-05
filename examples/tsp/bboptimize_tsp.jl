@@ -1,4 +1,4 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 # Let's try to solve some TSP problems with continuous optimization
 # algorithms by mapping from the float candidate vector to a TSP

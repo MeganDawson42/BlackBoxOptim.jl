@@ -41,7 +41,7 @@ save_matrix_to_file <- function(matrix, filepath) {
   close(fileConn)
 }
 
-save_matrix_to_file(X, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params.txt")
+save_matrix_to_file(X, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params.txt")
 
 #            [,1]      [,2]      [,3]      [,4]      [,5]        [,6]
 # [1,] 1.18961584 0.3892732 0.5929056 1.2097220 0.9306928 -0.02241825
@@ -80,70 +80,70 @@ build_model_then_select_new_points <- function(X, Z, num_new_points = 2, reruns 
 
 # round 2:
 r <- build_model_then_select_new_points(X, Z, 2, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(904813.0181147617,9.701535337325367e-8)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
 
 # round 3:
 r <- build_model_then_select_new_points(X, Z, 2, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(0.014530563561333027,668474.6555622832)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
 
 # round 3:
 r <- build_model_then_select_new_points(X, Z, 2, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(9.898542095571683e-8,9.941423547251608e-8)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
 
 # round 4:
 r <- build_model_then_select_new_points(X, Z, 2, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(9.9328695150376e-8,4.662224992081074)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
 
 # round 5:
 r <- build_model_then_select_new_points(X, Z, 2, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(9.9328695150376e-8,4.662224992081074)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
 
 # round 6:
 r <- build_model_then_select_new_points(X, Z, 2, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(3.7956844680606583,9.98245302853361e-8)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
 
 # round 7:
 r <- build_model_then_select_new_points(X, Z, 2, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(0.1794436927014203,9.219486830374518e-8)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
 
 # round 8:
 r <- build_model_then_select_new_points(X, Z, 2, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(8.715664399647491e-8,8.961166930707209e-8)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
 
 # round 9:
 r <- build_model_then_select_new_points(X, Z, 2, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(8.444179961161977e-8,9.967467268892997e-8)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
 
 # round 10:
 r <- build_model_then_select_new_points(X, Z, 10, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(9.463207984070908e-8,2.7041464563904,5.407635734491258,318.24872395468975,118.88942110418073,9.969438777267423e-8,1.1178740598824133,0.04542230512842288,9.952328340205899e-8,9.443712033633461e-8)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
@@ -156,14 +156,14 @@ plot(s, layout="sens", ylab="Ozone", main="", maineff=t(1:6))
 
 # round 11:
 r <- build_model_then_select_new_points(X, Z, 20, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(757.3268417765296,166.30794883919495,120.59390128793476,45.74771951955749,197.2810853377193,795.0204446351319,4.1828766313481495e7,8.671546302426113e-8,0.681147633942023,2.4587040161001498e8,75234.7750628955,111.21589490173636,193.25840618604425,3.9858877695994885,6.80307951814857e-8,0.885256898154827,6.08163027208339e-8,3.9858877695994885,855.0580725567552,8.866038734145751e-8)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)
 
 # round 12:
 r <- build_model_then_select_new_points(X, Z, 20, 5)
-save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptim.jl/spikes/experiments/params2.txt")
+save_matrix_to_file(r$XXsel, "/Users/feldt/dev/BlackBoxOptimFork.jl/spikes/experiments/params2.txt")
 Zsel = c(13.526925584549623,6.066077506163768e-8,576118.564677597,0.002177707848724537,293.45369510536506,7.226549532422246e-8,3.9858877695994885,9.919971399533284e-8,8.286270534063318e-8,9.591188463849613e-8,54.85021865375828,7928.029585030435,3.985977991369322,3.9858877695994885,247658.93534100323,246632.06705601697,9.710133673960906e-8,49.448993999883086,5.138210345705269,6.963342285746061e-5)
 Z = c(Z, Zsel)
 X = rbind(X, r$XXsel)

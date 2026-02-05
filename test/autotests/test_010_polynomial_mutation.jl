@@ -1,4 +1,4 @@
-using BlackBoxOptim: PolynomialMutation, GeneticOperator, MutationOperator, apply
+using BlackBoxOptimFork: PolynomialMutation, GeneticOperator, MutationOperator, apply
 
 describe("Polynomial mutation genetic operator") do
   @repeat test("mutate float values to new float values within bounds") do

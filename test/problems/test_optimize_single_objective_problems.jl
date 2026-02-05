@@ -3,7 +3,7 @@ include("common.jl")
 @testset "Optimize single objective problems in 5, 10, and 30 dimensions with DE" begin
     simple_problems = ["Sphere", "Schwefel2.22", "Schwefel2.22"]
     @testset "Simple problem $pr" for pr in simple_problems
-        p = BlackBoxOptim.example_problems[pr]
+        p = BlackBoxOptimFork.example_problems[pr]
 
         @test fitness_for_opt(p,  5, 20, 5e3, :de_rand_1_bin) < 0.01
         @test fitness_for_opt(p,  5, 20, 5e3, :de_rand_1_bin_radiuslimited) < 0.01
@@ -17,7 +17,7 @@ include("common.jl")
 
     @testset "Schwefel1.2" begin
         problem = "Schwefel1.2"
-        p = BlackBoxOptim.example_problems[problem]
+        p = BlackBoxOptimFork.example_problems[problem]
         @test fitness_for_opt(p, 5,  20, 5e3, :de_rand_1_bin_radiuslimited) < 0.01
         @test fitness_for_opt(p, 10, 50, 5e4, :de_rand_1_bin_radiuslimited) < 0.01
 
@@ -29,7 +29,7 @@ include("common.jl")
 
     @testset "Rosenbrock" begin
         problem = "Rosenbrock"
-        p = BlackBoxOptim.example_problems[problem]
+        p = BlackBoxOptimFork.example_problems[problem]
         @test fitness_for_opt(p, 5,  20, 1e4, :de_rand_1_bin_radiuslimited) < 100.0
         @test fitness_for_opt(p, 10, 20, 5e4, :de_rand_1_bin_radiuslimited) < 100.0
         @test fitness_for_opt(p, 30, 40, 2e5, :de_rand_1_bin_radiuslimited) < 100.0

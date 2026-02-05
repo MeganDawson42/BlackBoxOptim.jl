@@ -79,7 +79,7 @@ struct ShiftedAndBiasedProblem{FS, F, P <: OptimizationProblem} <: TransformedPr
         (fitshift === nothing) && (fitshift = zero(F)) # FIXME zerofitness() to support tuples
         # derive the default optimal value,
         # which would be not correct if `xshift` moves the optimum in/out of the search space
-        (opt_value === nothing) && (opt_value = BlackBoxOptim.opt_value(orig_problem) + fitshift)
+        (opt_value === nothing) && (opt_value = BlackBoxOptimFork.opt_value(orig_problem) + fitshift)
         new{FS, F, P}(orig_problem, copy(xshift), fitshift, opt_value)
     end
 end

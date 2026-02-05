@@ -97,12 +97,12 @@ function Base.delete!(p::DictChain, key)
 end
 
 """
-The parameters storage type for `BlackBoxOptim`.
+The parameters storage type for `BlackBoxOptimFork`.
 """
 const Parameters = AbstractDict{Symbol,Any}
 
 """
-The default parameters storage in `BlackBoxOptim`.
+The default parameters storage in `BlackBoxOptimFork`.
 """
 const ParamsDict = Dict{Symbol,Any}
 const ParamsDictChain = DictChain{Symbol,Any}

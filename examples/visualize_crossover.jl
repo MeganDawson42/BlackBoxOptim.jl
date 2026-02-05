@@ -1,4 +1,4 @@
-using BlackBoxOptim, Plots, Random
+using BlackBoxOptimFork, Plots, Random
 
 """
     plot_crossover(xover::CrossoverOperator, parents::Matrix{Float64};

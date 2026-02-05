@@ -57,7 +57,7 @@ facts("Top-level interface") do
   context("custom user termination decision") do
     # You can implement your own termination condition by inserting a callback function that returns
     # an OptimizationAction (such as, for example, StopOptimization) or just nothing for no action.
-    terminate_func = (optstate) -> numsteps(optstate) >= 100 ? BlackBoxOptim.StopOptimization : nothing
+    terminate_func = (optstate) -> numsteps(optstate) >= 100 ? BlackBoxOptimFork.StopOptimization : nothing
     res = bboptimize(rosenbrock; MaxSteps = 500, SearchRange = (-5.0, 5.0), NumDimensions = 2,
       TraceMode = :silent, StepCallback => terminate_func)
     @fact numsteps(res) => 100

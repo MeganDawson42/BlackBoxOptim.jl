@@ -55,7 +55,7 @@ function st_cmsa_es(p;
   xbest = xmean = rand_individual(ss)   # Current best mean value.
   fbest = eval1(xbest, p)
   num_fevals = 1
-  archive = BlackBoxOptim.TopListArchive(N, 10)
+  archive = BlackBoxOptimFork.TopListArchive(N, 10)
   add_candidate!(archive, fbest, xbest[:], num_fevals)
   fevals_last_best = num_fevals
   next_print_covar = 100

@@ -37,7 +37,7 @@ function c_objective(delta, data)
   (2*k - v) / delta
 end
 
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 function find_optimal_bin_width(data; minwidth = nothing, maxwidth = nothing)
   sorted = sort(data)

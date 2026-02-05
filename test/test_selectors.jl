@@ -6,10 +6,10 @@ fake_pop = reshape(collect(1.0:10.0), (1, 10))
 
 @testset "SimpleSelector" begin
     @test popsize(fake_pop) == 10
-    sel = BlackBoxOptim.SimpleSelector()
+    sel = BlackBoxOptimFork.SimpleSelector()
     for i in 1:NumTestRepetitions
         numSamples = rand(1:8)
-        sampled = BlackBoxOptim.select(sel, fake_pop, numSamples)
+        sampled = BlackBoxOptimFork.select(sel, fake_pop, numSamples)
 
         @test length(sampled) == numSamples
 
@@ -19,11 +19,11 @@ fake_pop = reshape(collect(1.0:10.0), (1, 10))
 end
 
 @testset "RadiusLimitedSelector" begin
-    sel = BlackBoxOptim.RadiusLimitedSelector(20)
+    sel = BlackBoxOptimFork.RadiusLimitedSelector(20)
 
     for i in 1:NumTestRepetitions
         numSamples = rand(1:sel.radius)
-        sampled = BlackBoxOptim.select(sel, fake_pop, numSamples)
+        sampled = BlackBoxOptimFork.select(sel, fake_pop, numSamples)
 
         @test length(sampled) == numSamples
 
@@ -38,7 +38,7 @@ end
 end
 
 @testset "Tournament" begin
-    sel = BlackBoxOptim.TournamentSelector(MinimizingFitnessScheme, 3)
+    sel = BlackBoxOptimFork.TournamentSelector(MinimizingFitnessScheme, 3)
     fake_pop = FitPopulation(reshape(collect(1.0:10.0), (1, 10)),
                              NaN, collect(1.0:10.0))
 
@@ -47,7 +47,7 @@ end
             tourSize = rand(0:popsize(fake_pop))
             cand_ixs = findall(bitrand(popsize(fake_pop)))
 
-            winner_ix = BlackBoxOptim.tournament(sel, fake_pop, cand_ixs)
+            winner_ix = BlackBoxOptimFork.tournament(sel, fake_pop, cand_ixs)
 
             if isempty(cand_ixs)
                 @test winner_ix == 0
@@ -61,7 +61,7 @@ end
     @testset "select()" begin
         for i in 1:NumTestRepetitions
             numSamples = rand(1:3)
-            sampled = BlackBoxOptim.select(sel, fake_pop, numSamples)
+            sampled = BlackBoxOptimFork.select(sel, fake_pop, numSamples)
 
             @test length(sampled) == numSamples
 

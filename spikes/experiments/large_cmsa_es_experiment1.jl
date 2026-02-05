@@ -1,15 +1,15 @@
-require("../../src/BlackBoxOptim.jl")
+require("../../src/BlackBoxOptimFork.jl")
 require("../covar_matrix_self_adaptation_es.jl")
 require("../experiment_framework.jl")
 require("../../src/experiments/parameter_experiment.jl")
 
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 for dim in [2,4,8,16,32,64]
 
   n = dim
-  p = BlackBoxOptim.as_fixed_dim_problem(BlackBoxOptim.example_problems["Sphere"], n)
-  p = BlackBoxOptim.shifted(p)
+  p = BlackBoxOptimFork.as_fixed_dim_problem(BlackBoxOptimFork.example_problems["Sphere"], n)
+  p = BlackBoxOptimFork.shifted(p)
   diameter = minimum(diameters(search_space(p)))
 
   pe = ParameterExperiment(

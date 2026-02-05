@@ -1,5 +1,5 @@
 using Distributions
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 require("../solis_wets.jl")
 require("../experiment_framework.jl")
@@ -8,7 +8,7 @@ gaussianrng = (sigma) -> Normal(0, sigma)
 levyrng = (sigma) -> Levy(0, sigma)
 cauchyrng = (sigma) -> Cauchy(0, sigma)
 
-ps = BlackBoxOptim.as_fixed_dim_problem_set(BlackBoxOptim.example_problems, 2^5)
+ps = BlackBoxOptimFork.as_fixed_dim_problem_set(BlackBoxOptimFork.example_problems, 2^5)
 
 sf(p) = begin
   solis_wets(p; max_fail_steps = 3, rnggen = gaussianrng)

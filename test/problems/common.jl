@@ -1,4 +1,4 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 function fitness_for_opt(problem, numDimensions, populationSize, numSteps, method)
     problem = instantiate(problem, numDimensions)

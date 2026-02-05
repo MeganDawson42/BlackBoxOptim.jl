@@ -18,7 +18,7 @@ end
 # individually (+ and -) for each coordinate.
 compass_search_directions(n) = ConstantDirectionGen([Matrix{Float64}(I, n,n) -Matrix{Float64}(I, n, n)])
 
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 # Generating set search as described on page 21 (405) in Kolda2003 but extended
 # with random ordering or frequency adapted ordering of directions.
@@ -46,7 +46,7 @@ function generating_set_search(problem;
   fbest = eval1(x, problem)
   num_fevals = 1
 
-  archive = BlackBoxOptim.TopListArchive(n, 10)
+  archive = BlackBoxOptimFork.TopListArchive(n, 10)
   add_candidate!(archive, fbest, x[:], num_fevals)
 
   fc = fbest
@@ -56,7 +56,7 @@ function generating_set_search(problem;
   order = collect(1:size(directions, 2))
 
   if freq_adapt_order
-    fa_directions = BlackBoxOptim.FrequencyAdapter(size(directions, 2))
+    fa_directions = BlackBoxOptimFork.FrequencyAdapter(size(directions, 2))
   end
 
   start_time = time()
@@ -87,7 +87,7 @@ function generating_set_search(problem;
 
     # Freq adaptation takes precedence over random ordering so check first.
     if freq_adapt_order
-      order = BlackBoxOptim.create_new_block!(fa_directions)
+      order = BlackBoxOptimFork.create_new_block!(fa_directions)
     elseif random_order == true
       shuffle!(order)
     end
@@ -101,8 +101,8 @@ function generating_set_search(problem;
       # Update freq based on progress
       if freq_adapt_order
         improvement = (fbest - fc) / fbest
-        #BlackBoxOptim.update!(fa_directions, direction, max(0, improvement))
-        BlackBoxOptim.update!(fa_directions, direction, improvement)
+        #BlackBoxOptimFork.update!(fa_directions, direction, max(0, improvement))
+        BlackBoxOptimFork.update!(fa_directions, direction, improvement)
       end
 
       if fc < fbest

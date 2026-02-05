@@ -1,7 +1,7 @@
 @testset "MaxFuncEvals" begin
 
 # It was reported in an GitHub Issue that MaxFuncEvals doesn't have an effect 
-# https://github.com/robertfeldt/BlackBoxOptim.jl/issues/157
+# https://github.com/robertfeldt/BlackBoxOptimFork.jl/issues/157
 # so we added a test to check this.
 
 function rosenbrock2d(x)
@@ -23,13 +23,13 @@ end
 MFE = 10
 c = MyCounter(0)
 res = bboptimize(myfit(c, rosenbrock2d); SearchRange = (-5.0, 5.0), NumDimensions = 2, MaxFuncEvals = MFE);
-@test BlackBoxOptim.stop_reason(res) == "Max number of function evaluations ($MFE) reached"
+@test BlackBoxOptimFork.stop_reason(res) == "Max number of function evaluations ($MFE) reached"
 @test MFE <= c.count <= (MFE+20) # Must be at least 10 but can be somewhat higher since might be several evaluations per step of the optimizer
 
 MFE = 1042
 c = MyCounter(0)
 res = bboptimize(myfit(c, rosenbrock2d); SearchRange = (-5.0, 5.0), NumDimensions = 2, MaxFuncEvals = MFE);
-@test BlackBoxOptim.stop_reason(res) == "Max number of function evaluations ($MFE) reached"
+@test BlackBoxOptimFork.stop_reason(res) == "Max number of function evaluations ($MFE) reached"
 @test MFE <= c.count <= (MFE+20) # Must be at least 10 but can be somewhat higher since might be several evaluations per step of the optimizer
 
 end

@@ -6,13 +6,13 @@
 
         @test search_space(gibbs) == ss
         # incorrect dimensions
-        @test_throws BoundsError BlackBoxOptim.apply(gibbs, 2.0, 0, 1)
-        @test_throws BoundsError BlackBoxOptim.apply(gibbs, 2.0, 4, 1)
+        @test_throws BoundsError BlackBoxOptimFork.apply(gibbs, 2.0, 0, 1)
+        @test_throws BoundsError BlackBoxOptimFork.apply(gibbs, 2.0, 4, 1)
 
         for i in 1:numdims(ss)
             dim_range = dimrange(ss, i)
             for _ in 1:NumTestRepetitions
-                t = BlackBoxOptim.apply(gibbs, 0.0, i, 1)
+                t = BlackBoxOptimFork.apply(gibbs, 0.0, i, 1)
                 @test t >= dim_range[1]
                 @test t <= dim_range[2]
             end
@@ -27,7 +27,7 @@
         for i in 1:NumReps
             ref_ind = rand_individual(ss)
             ind = copy(ref_ind)
-            BlackBoxOptim.apply!(mc, ind, 1)
+            BlackBoxOptimFork.apply!(mc, ind, 1)
             @test in(ind, ss)
             mutations_per_param[ind .!= ref_ind] .+= 1
         end
@@ -45,7 +45,7 @@
         n_params_mutated = 0
         for i in 1:10000
             ind = copy(ref_ind)
-            BlackBoxOptim.apply!(mx, ind, 1)
+            BlackBoxOptimFork.apply!(mx, ind, 1)
             @test in(ind, ss)
             n_params_mutated += ind != ref_ind
         end
@@ -61,14 +61,14 @@
         n_params_mutated = 0
         for i in 1:10000
             ind = copy(ref_ind)
-            sel_op, tag = BlackBoxOptim.next(mx)
-            BlackBoxOptim.apply!(sel_op, ind, 1)
+            sel_op, tag = BlackBoxOptimFork.next(mx)
+            BlackBoxOptimFork.apply!(sel_op, ind, 1)
             @test in(ind, ss)
             is_mutated = ind != ref_ind
             n_params_mutated += is_mutated
             is_improved = rand() < 0.25 && is_mutated
             # fake improvement in 0.25 times mutation clock is applied
-            BlackBoxOptim.adjust!(mx, tag, 1, is_improved ? 1.0 : 0.0, 0.0, is_mutated)
+            BlackBoxOptimFork.adjust!(mx, tag, 1, is_improved ? 1.0 : 0.0, 0.0, is_mutated)
         end
         # FA should adjust frequencies to [almost] always apply mutation clock
         # the number of parameters changed should roughly match the MutationClock mutation probability

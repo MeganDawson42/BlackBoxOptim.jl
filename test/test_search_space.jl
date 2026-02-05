@@ -155,7 +155,7 @@
                 @test size(inds, 2) == 100
                 @inbounds for i in 1:size(inds, 2)
                     indi = view(inds, :, i)
-                    @test indi == BlackBoxOptim.feasible(indi, ss)
+                    @test indi == BlackBoxOptimFork.feasible(indi, ss)
                     @test all(minbounds .<= indi .<= maxbounds)
                 end
             end
@@ -188,35 +188,35 @@
         @testset "ContinuousSearchSpace" begin
             ss = RectSearchSpace([(0.0, 1.0), (2.0, 3.0), (4.0, 5.0)])
 
-            @test BlackBoxOptim.feasible([1.1, 2.0, 4.0], ss) == [1.0, 2.0, 4.0]
-            @test BlackBoxOptim.feasible([1.1, 3.0, 4.0], ss) == [1.0, 3.0, 4.0]
-            @test BlackBoxOptim.feasible([1.1, 2.0, 5.0], ss) == [1.0, 2.0, 5.0]
-            @test BlackBoxOptim.feasible([1.1, 3.0, 5.0], ss) == [1.0, 3.0, 5.0]
+            @test BlackBoxOptimFork.feasible([1.1, 2.0, 4.0], ss) == [1.0, 2.0, 4.0]
+            @test BlackBoxOptimFork.feasible([1.1, 3.0, 4.0], ss) == [1.0, 3.0, 4.0]
+            @test BlackBoxOptimFork.feasible([1.1, 2.0, 5.0], ss) == [1.0, 2.0, 5.0]
+            @test BlackBoxOptimFork.feasible([1.1, 3.0, 5.0], ss) == [1.0, 3.0, 5.0]
 
-            @test BlackBoxOptim.feasible([-0.1, 2.0, 4.0], ss) == [0.0, 2.0, 4.0]
-            @test BlackBoxOptim.feasible([-0.1, 3.0, 4.0], ss) == [0.0, 3.0, 4.0]
-            @test BlackBoxOptim.feasible([-0.1, 2.0, 5.0], ss) == [0.0, 2.0, 5.0]
-            @test BlackBoxOptim.feasible([-0.1, 3.0, 5.0], ss) == [0.0, 3.0, 5.0]
+            @test BlackBoxOptimFork.feasible([-0.1, 2.0, 4.0], ss) == [0.0, 2.0, 4.0]
+            @test BlackBoxOptimFork.feasible([-0.1, 3.0, 4.0], ss) == [0.0, 3.0, 4.0]
+            @test BlackBoxOptimFork.feasible([-0.1, 2.0, 5.0], ss) == [0.0, 2.0, 5.0]
+            @test BlackBoxOptimFork.feasible([-0.1, 3.0, 5.0], ss) == [0.0, 3.0, 5.0]
 
-            @test BlackBoxOptim.feasible([0.0, 1.9, 4.0], ss) == [0.0, 2.0, 4.0]
-            @test BlackBoxOptim.feasible([0.0, 1.9, 4.0], ss) == [0.0, 2.0, 4.0]
-            @test BlackBoxOptim.feasible([1.0, 1.9, 5.0], ss) == [1.0, 2.0, 5.0]
-            @test BlackBoxOptim.feasible([1.0, 1.9, 5.0], ss) == [1.0, 2.0, 5.0]
+            @test BlackBoxOptimFork.feasible([0.0, 1.9, 4.0], ss) == [0.0, 2.0, 4.0]
+            @test BlackBoxOptimFork.feasible([0.0, 1.9, 4.0], ss) == [0.0, 2.0, 4.0]
+            @test BlackBoxOptimFork.feasible([1.0, 1.9, 5.0], ss) == [1.0, 2.0, 5.0]
+            @test BlackBoxOptimFork.feasible([1.0, 1.9, 5.0], ss) == [1.0, 2.0, 5.0]
 
-            @test BlackBoxOptim.feasible([0.0, 3.3, 4.0], ss) == [0.0, 3.0, 4.0]
-            @test BlackBoxOptim.feasible([0.0, 3.2, 4.0], ss) == [0.0, 3.0, 4.0]
-            @test BlackBoxOptim.feasible([1.0, 3.1, 5.0], ss) == [1.0, 3.0, 5.0]
-            @test BlackBoxOptim.feasible([1.0, 3.9, 5.0], ss) == [1.0, 3.0, 5.0]
+            @test BlackBoxOptimFork.feasible([0.0, 3.3, 4.0], ss) == [0.0, 3.0, 4.0]
+            @test BlackBoxOptimFork.feasible([0.0, 3.2, 4.0], ss) == [0.0, 3.0, 4.0]
+            @test BlackBoxOptimFork.feasible([1.0, 3.1, 5.0], ss) == [1.0, 3.0, 5.0]
+            @test BlackBoxOptimFork.feasible([1.0, 3.9, 5.0], ss) == [1.0, 3.0, 5.0]
 
-            @test BlackBoxOptim.feasible([-0.4, 3.3, 14.5], ss) == [0.0, 3.0, 5.0]
+            @test BlackBoxOptimFork.feasible([-0.4, 3.3, 14.5], ss) == [0.0, 3.0, 5.0]
         end
 
         @testset "MixedPrecisionRectSearchSpace" begin
             ss = RectSearchSpace([(0.0, 1.0), (2.0, 3.0), (4.0, 5.0)], dimdigits=[-1, 2, 0])
 
-            @test BlackBoxOptim.feasible([1.124, 2.001, 4.0], ss) == [1.0, 2.0, 4.0]
-            @test BlackBoxOptim.feasible([0.124, 2.555, 3.9], ss) == [0.124, 2.56, 4.0]
-            @test BlackBoxOptim.feasible([0.12345, 2.555, 3.5], ss) == [0.12345, 2.56, 4.0]
+            @test BlackBoxOptimFork.feasible([1.124, 2.001, 4.0], ss) == [1.0, 2.0, 4.0]
+            @test BlackBoxOptimFork.feasible([0.124, 2.555, 3.9], ss) == [0.124, 2.56, 4.0]
+            @test BlackBoxOptimFork.feasible([0.12345, 2.555, 3.5], ss) == [0.12345, 2.56, 4.0]
         end
     end
 

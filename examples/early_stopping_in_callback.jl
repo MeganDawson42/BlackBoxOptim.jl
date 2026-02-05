@@ -1,4 +1,4 @@
-using BlackBoxOptim
+using BlackBoxOptimFork
 
 rosenbrock(x) = sum( 100*( x[2:end] .- x[1:end-1].^2 ).^2 .+ ( x[1:end-1] .- 1 ).^2 )
 
@@ -10,7 +10,7 @@ end
 
 function cbearlystopping(oc)
     if myfitnessgoalachieved(oc)
-        BlackBoxOptim.shutdown!(oc)
+        BlackBoxOptimFork.shutdown!(oc)
     end
 end
 
@@ -19,4 +19,4 @@ end
         CallbackFunction = cbearlystopping, CallbackInterval = 0.0, MaxTime = 1000.0);
 
 @assert best_fitness(res) < MyFitnessGoal
-@assert BlackBoxOptim.stop_reason(res) == "Run explicitly stopped via shutdown method"
+@assert BlackBoxOptimFork.stop_reason(res) == "Run explicitly stopped via shutdown method"

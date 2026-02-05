@@ -1,7 +1,7 @@
 using CPUTime
 
 function compare_optimizers(functionOrProblem, parameters::Parameters = EMPTY_PARAMS;
-    Methods = BlackBoxOptim.SingleObjectiveMethodNames, kwargs...)
+    Methods = BlackBoxOptimFork.SingleObjectiveMethodNames, kwargs...)
 
     parameters = chain(convert(ParamsDict, parameters), kwargs2dict(kwargs))
 
@@ -36,7 +36,7 @@ end
 
 function compare_optimizers(problems::Dict{Any, OptimizationProblem},
                             parameters::Parameters = EMPTY_PARAMS;
-                            Methods = BlackBoxOptim.SingleObjectiveMethodNames, kwargs...)
+                            Methods = BlackBoxOptimFork.SingleObjectiveMethodNames, kwargs...)
 
     parameters = chain(convert(ParamsDict, parameters), kwargs2dict(kwargs))
 
@@ -125,7 +125,7 @@ end
 function rank_result_dicts_by(result_dicts, byfunc, desc; rev = false,
         descsummary = "mean", digits = 3, rpad = "")
 
-    ranked = BlackBoxOptim.Utils.assign_ranks_within_tolerance(result_dicts; by = byfunc, tolerance = 1e-3, rev = rev)
+    ranked = BlackBoxOptimFork.Utils.assign_ranks_within_tolerance(result_dicts; by = byfunc, tolerance = 1e-3, rev = rev)
     println("Ranked by $(descsummary) $(desc):")
     for (rank, rd, value) in ranked
         println("  $(rank). $(rd[:method]), $(round(value, sigdigits=digits))$(rpad)")

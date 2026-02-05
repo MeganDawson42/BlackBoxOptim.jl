@@ -2,7 +2,7 @@
 #
 # To run this, just do:
 #   julia regression_via_optimization.jl
-# from a command line after having installed BlackBoxOptim.
+# from a command line after having installed BlackBoxOptimFork.
 #
 # The basic idea is that a regression problem is a problem of deciding
 # which set of coefficients (betas) minimize an objective function
@@ -66,7 +66,7 @@ y1 = m1(x1)
 # with a black-box optimization search like so (we allow coefficients to have
 # a min value of -5.0 and a max value of 5.0, and the search is for 4
 # coefficients, one intercept and three for each of the values of x):
-using BlackBoxOptim
+using BlackBoxOptimFork
 olsresult = bboptimize(b -> ols_regression_objective(b, x1, y1); 
   SearchRange = (-10.0, 10.0), NumDimensions = 4, MaxSteps = 2e4)
 @show (best_fitness(olsresult), best_candidate(olsresult))

@@ -16,7 +16,7 @@ function solis_wets(problem;
   xbest = rand_individual(ss)
   termination_reason = "unknown"
 
-  a = BlackBoxOptim.TopListArchive(n, 10)
+  a = BlackBoxOptimFork.TopListArchive(n, 10)
   fbest = eval1(xbest, problem)
   num_fevals = 1
   add_candidate!(a, fbest, xbest[:], num_fevals)
